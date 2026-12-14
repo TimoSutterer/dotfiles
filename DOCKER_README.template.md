@@ -29,14 +29,23 @@ docker run -it timosutterer/dotfiles:{{MAJOR_MINOR}}
 docker run -it timosutterer/dotfiles:{{MAJOR}}
 ```
 
-Once inside the container, you can configure chezmoi variables:
+For detailed configuration instructions and available customization options, please visit the [GitHub repository](https://github.com/TimoSutterer/dotfiles).
 
-```bash
-# Optional: Configure chezmoi with your personal variables
-chezmoi init -a
+# Git Identity
+
+The dotfiles set no Git identity. Put yours, or any other machine-local Git settings, in `~/.config/git/local/config`:
+
+```
+[user]
+    name = Your Name
+    email = you@example.com
 ```
 
-For detailed configuration instructions and available customization options, please visit the [GitHub repository](https://github.com/TimoSutterer/dotfiles).
+To keep the file across containers, mount it from the host:
+
+```bash
+docker run -it -v ~/.config/git/local:/home/guest/.config/git/local:ro timosutterer/dotfiles
+```
 
 # Troubleshooting
 

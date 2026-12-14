@@ -5,7 +5,7 @@
 With [chezmoi](https://github.com/twpayne/chezmoi) installed:
 
 ```
-chezmoi init -a TimoSutterer
+chezmoi init --apply TimoSutterer
 ```
 
 On a new machine:
@@ -18,8 +18,16 @@ sh -c "cd $HOME && $(curl -fsLS get.chezmoi.io)" -- init --apply TimoSutterer
 
 ```
 docker run -it timosutterer/dotfiles
-# Configure chezmoi variables (optional)
-chezmoi init -a
+```
+
+## Git Identity
+
+The dotfiles set no Git identity. Put yours, or any other machine-local Git settings, in `~/.config/git/local/config`:
+
+```
+[user]
+    name = Your Name
+    email = you@example.com
 ```
 
 ## Usage Guide

@@ -4,17 +4,6 @@ This guide focuses on practical examples for common chezmoi operations.
 
 ## Updating Your Configuration
 
-### Modifying Previously Entered Template Variables
-
-To update variables you previously entered (like Git username/email):
-
-```bash
-# Re-initialize without using existing data
-chezmoi init --data=false
-```
-
-This will prompt you to re-enter all template variables while keeping your existing dotfiles intact.
-
 ### Applying Changes from Your Repository
 
 When you've made updates to your dotfiles repository:
@@ -280,10 +269,6 @@ chezmoi edit --template ~/.gitconfig
 Example template content:
 
 ```
-[user]
-    name = {{ .gitUserName }}
-    email = {{ .gitUserEmail }}
-
 [core]
     editor = {{ if eq .chezmoi.hostname "work-laptop" }}vim{{ else }}nano{{ end }}
 ```

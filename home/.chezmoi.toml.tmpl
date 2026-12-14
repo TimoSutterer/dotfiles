@@ -1,32 +1,3 @@
-{{- /* Check if running interactively */ -}}
-{{- $interactive := stdinIsATTY -}}
-
-{{- /* Initialize the gitUserName variable with an empty value */ -}}
-{{- $gitUserName := "" -}}
-{{- /* If gitUserName was previously set, reuse it */ -}}
-{{- if and (hasKey . "gitUserName") (ne .gitUserName "") -}}
-{{-   $gitUserName = .gitUserName -}}
-{{- /* Otherwise, if running interactively, prompt for a name */ -}}
-{{- else if $interactive -}}
-{{-   $gitUserName = promptString "Git Name" -}}
-{{- end -}}
-
-{{- /* Same for gitUserEmail */ -}}
-{{- $gitUserEmail := "" -}}
-{{- if and (hasKey . "gitUserEmail") (ne .gitUserEmail "") -}}
-{{-   $gitUserEmail = .gitUserEmail -}}
-{{- else if $interactive -}}
-{{-   $gitUserEmail = promptString "Git Email" -}}
-{{- end -}}
-
-{{- if $interactive -}}
-{{-   writeToStdout "💡 Tip: to adjust previously entered values, use `chezmoi init --data=false`.\n" -}}
-{{- end -}}
-
-[data]
-    gitUserName = {{ $gitUserName | quote }}
-    gitUserEmail = {{ $gitUserEmail | quote }}
-
 # Hide chezmoi script contents from normal diff output.
 # Scripts such as run_, run_once_, and run_onchange_ are not copied as files;
 # they are executed by `chezmoi apply`. Without this, `chezmoi diff` can show

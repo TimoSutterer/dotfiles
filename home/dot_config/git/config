@@ -5,4 +5,8 @@
     path = ~/.config/git/config.d/basics.gitconfig
     path = ~/.config/git/config.d/diff.gitconfig
     path = ~/.config/git/config.d/merge.gitconfig
-    path = ~/.config/git/config.d/user.gitconfig
+# Machine-local settings such as the Git identity, which this repo leaves to
+# each machine. Git skips the file when it doesn't exist. Keep it last so it
+# overrides the fragments above.
+[include]
+    path = ~/.config/git/local/config
